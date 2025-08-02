@@ -1,0 +1,21 @@
+# Core dependencies
+asyncio
+aiohttp
+pyyaml
+
+# Data processing
+pandas>
+pyarrow>
+duckdb
+
+# Database
+db-sqlite3  # Built-in with Python
+
+# Utility
+python-dateutil
+
+# Optional: For enhanced logging
+colorlog
+
+# Reddit API dependencies
+requests

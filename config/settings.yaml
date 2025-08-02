@@ -1,0 +1,47 @@
+# Forum Tracker Configuration
+
+# Storage settings
+storage:
+  database_path: "data/posts.db"
+  parquet_path: "data/parquet"
+  log_path: "data/logs"
+
+# Timing settings (in seconds)
+timing:
+  discovery_interval: 1800  # 30 minutes
+  tracking_interval: 300    # 5 minutes
+  cleanup_interval: 3600    # 1 hour
+  
+# Threading settings
+threading:
+  discovery_workers: 2
+  tracking_workers: 4
+  max_retries: 3
+
+# Post lifecycle settings
+lifecycle:
+  max_tracking_age_days: 30
+  min_activity_threshold: 1
+  retirement_check_interval: 86400  # 24 hours
+
+# Rate limiting (requests per minute)
+rate_limiting:
+  default_rpm: 60
+  burst_size: 10
+  respect_robots_txt: true
+
+# Logging
+logging:
+  level: "INFO"
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  max_file_size_mb: 10
+  backup_count: 5
+
+# Sites to track
+sites:
+  - name: "hackernews"
+    enabled: true
+    config_file: "site_configs/hackernews.yaml"
+  - name: "reddit"
+    enabled: false
+    config_file: "site_configs/reddit.yaml"

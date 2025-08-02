@@ -1,0 +1,46 @@
+# Reddit Configuration
+
+site:
+  name: "reddit"
+  base_url: "https://www.reddit.com"
+  type: "api_scraper"
+
+# API settings
+api:
+  client_id: "${REDDIT_CLIENT_ID}"
+  client_secret: "${REDDIT_CLIENT_SECRET}"
+  user_agent: "ForumTracker/1.0 (Research Bot)"
+  
+# OAuth settings
+oauth:
+  endpoint: "https://www.reddit.com/api/v1/access_token"
+  grant_type: "client_credentials"
+
+# Rate limiting
+rate_limit:
+  requests_per_minute: 60
+  crawl_delay: 1
+
+# Discovery settings
+discovery:
+  subreddits:
+    - "programming"
+    - "technology"
+    - "science"
+  sort_methods:
+    - "hot"
+    - "new"
+  max_posts_per_subreddit: 25
+  min_score_threshold: 10
+
+# Tracking settings
+tracking:
+  update_frequency_minutes: 10
+  fields_to_track:
+    - "score"
+    - "num_comments"
+    - "title"
+    - "url"
+    - "author"
+    - "created_utc"
+    - "upvote_ratio"

@@ -1,0 +1,39 @@
+# Hacker News Configuration
+
+site:
+  name: "hackernews"
+  base_url: "https://news.ycombinator.com"
+  type: "http_scraper"
+
+# API endpoints
+endpoints:
+  front_page: "https://hacker-news.firebaseio.com/v0/topstories.json"
+  new_posts: "https://hacker-news.firebaseio.com/v0/newstories.json"
+  item_detail: "https://hacker-news.firebaseio.com/v0/item/{item_id}.json"
+
+# Rate limiting
+rate_limit:
+  requests_per_minute: 60
+  crawl_delay: 1
+  user_agent: "ForumTracker/1.0 (Research Bot)"
+
+# Discovery settings
+discovery:
+  max_posts_per_run: 40  # Reduced since we're only tracking /new
+  min_score_threshold: 0  # Allow 0-score posts from /new
+  max_age_hours: 12       # Focus on fresher posts for better lifecycle tracking
+
+# Tracking settings
+tracking:
+  update_frequency_minutes: 5
+  # First 2 hours: Always check every 5 minutes (critical momentum period)
+  # After 2 hours: Activity-based intervals (5min to 40min based on engagement)
+  # Posts are retired after 24 hours without score increases
+  inactivity_retirement_hours: 24
+  fields_to_track:
+    - "score"
+    - "descendants"  # comment count
+    - "title"
+    - "url"
+    - "by"          # author
+    - "time"        # creation time
